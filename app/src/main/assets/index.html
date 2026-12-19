@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>Zero · your companion</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="avatar.bundle.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="wordmark"><span class="zero-mark" aria-hidden="true">Ø</span><span id="brand">ZERO</span></div>
+    <button id="connection" class="connection" type="button">Set up AI</button>
+  </header>
+  <main>
+    <section id="talk-panel" class="panel talk-panel" aria-label="Conversation">
+      <div class="presence" id="presence">
+        <div class="halo" aria-hidden="true"></div>
+        <div id="character" class="character calm"><div id="rigged-avatar" role="img" aria-label="Rigged anime girl companion"></div><p id="avatar-status">Loading your companion…</p></div>
+        <button id="sound" class="sound-button" aria-label="Turn spoken replies off" title="Spoken replies">Voice on</button>
+        <div class="presence-caption"><span id="mood">A quiet moment</span><span id="activity">Ready when you are</span></div>
+      </div>
+      <div class="live-controls"><button id="live-start" class="primary">Start live</button><button id="live-mute" class="secondary" hidden>Mute mic</button><button id="live-stop" class="secondary" hidden>End</button><button id="float-shortcut" class="secondary">Float</button></div>
+      <p id="live-status" class="live-status">Natural voice · English / Hindi</p>
+      <div id="live-transcript" class="live-transcript" hidden><p id="live-user"></p><p id="live-assistant"></p><button id="live-evidence" class="text-button" hidden>Latest web sources</button></div>
+      <div id="live-proposal" class="suggestion" hidden><p id="live-proposal-text"></p><button id="live-accept">Accept action</button><button id="live-dismiss">Dismiss</button></div>
+      <label class="web-toggle"><input type="checkbox" id="use-web"> Search the web for this reply</label>
+      <div class="conversation" id="conversation" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <div id="suggestion" class="suggestion" hidden></div>
+      <form id="composer" class="composer">
+        <label class="sr-only" for="message">Message Zero</label>
+        <textarea id="message" rows="1" maxlength="6000" placeholder="What's on your mind?"></textarea>
+        <button id="send" class="send" type="submit" aria-label="Send message">Send</button>
+        <button id="mic" class="mic" type="button" aria-label="Talk to Zero">Talk</button>
+      </form>
+    </section>
+    <section id="memory-panel" class="panel padded" aria-label="Memory" hidden>
+      <div class="page-heading"><span class="eyebrow">THE THINGS THAT MATTER</span><h1>Memory</h1><p>Choose what I carry into our conversations.</p></div>
+      <form id="memory-form" class="stack-form"><label for="memory-text">A detail to remember</label><textarea id="memory-text" maxlength="500" rows="3" placeholder="I learn best with practical examples."></textarea><button class="primary">Remember this</button></form>
+      <p class="helper">Saved on this phone. Saved memories and recent chat are sent to Gemini when you chat. You can edit or forget a memory anytime.</p>
+      <div id="memory-list" class="card-list"></div>
+    </section>
+    <section id="things-panel" class="panel padded" aria-label="Notes and reminders" hidden>
+      <div class="page-heading"><span class="eyebrow">A LITTLE LESS TO HOLD</span><h1>Notes & reminders</h1><p>A place for your next thought and next step.</p></div>
+      <div class="segmented"><button id="notes-tab" class="active">Notes</button><button id="reminders-tab">Reminders</button></div>
+      <div id="notes-area"><form id="note-form" class="stack-form"><label for="note-text">Write a note</label><textarea id="note-text" maxlength="3000" rows="3" placeholder="An idea I don't want to lose…"></textarea><button class="primary">Save note</button></form><div id="note-list" class="card-list"></div></div>
+      <div id="reminders-area" hidden><form id="reminder-form" class="stack-form"><label for="reminder-title">Remind me to</label><input id="reminder-title" maxlength="200" placeholder="Take a screen break" required><label for="reminder-minutes">In how many minutes?</label><input id="reminder-minutes" type="number" min="1" max="10080" value="20" required><button class="primary">Set reminder</button></form><p class="helper">Android may delay reminders to save battery. These are not exact alarms. Force-stopping Zero disables them until it is reopened and rescheduled.</p><div id="reminder-list" class="card-list"></div></div>
+    </section>
+    <section id="tasks-panel" class="panel padded" aria-label="Agent tasks" hidden>
+      <div class="page-heading"><span class="eyebrow">PLAN · USE TOOLS · CHECK RESULTS</span><h1>Give Zero a task</h1><p>Research, compare, calculate and prepare your next action.</p></div>
+      <form id="task-form" class="stack-form"><label for="task-goal">What should I get done?</label><textarea id="task-goal" rows="3" maxlength="3000" placeholder="Find three current AI tools for my project, compare them, and save a short note." required></textarea><button id="task-start" class="primary">Start task</button></form>
+      <p class="helper">Tasks and relevant local notes/memories may go to Gemini. Reads and research run automatically; changes and app handoffs need your approval. Up to 8 tool steps, 3 searches and 10 minutes per task. You can cancel anytime. Provider quotas apply.</p>
+      <div id="task-card" class="settings-card" hidden><span id="task-status" class="eyebrow"></span><h2 id="task-title"></h2><p id="task-progress"></p><ol id="task-log" class="task-log"></ol><div id="task-pending" class="suggestion" hidden><h3>Review this action</h3><p id="task-action-name"></p><pre id="task-action-preview"></pre><div class="live-controls"><button id="task-approve" class="primary">Approve action</button><button id="task-deny" class="secondary">Skip action</button></div></div><p id="task-answer" class="task-answer"></p><button id="task-cancel" class="danger">Cancel task</button></div>
+      <div class="settings-card"><h2>Current information</h2><form id="research-form" class="stack-form"><label for="research-query">Look something up</label><input id="research-query" maxlength="1000" placeholder="Latest developments in Android AI assistants" required><button id="research-start" class="secondary">Search with sources</button></form><p class="helper">Retrieved information can still be delayed or wrong. Each sourced result includes its retrieval time and source links. No sources means unverified.</p><div id="research-results"></div></div>
+      <div class="settings-card"><h2>Recent tasks</h2><div id="task-history"></div><button id="clear-agent-history" class="text-button">Clear task & research history</button></div>
+      <p class="helper">Available: web research, device time, arithmetic, local notes/memories/reminders, opening HTTPS pages, email drafts, calendar drafts and sharing text. Email/calendar/sharing open another app for you to finish; Zero cannot verify completion there. No purchases, message sending, arbitrary app control, code execution or account access.</p>
+    </section>
+    <section id="settings-panel" class="panel padded" aria-label="Settings" hidden>
+      <div class="page-heading"><span class="eyebrow">MAKE YOURSELF AT HOME</span><h1>Your Zero</h1><p>A live voice. A character with room to move.</p></div>
+      <div class="settings-card stack-form"><h2>Agent & research</h2><label for="agent-model">Task planning model</label><input id="agent-model" spellcheck="false"><label for="research-model">Search-capable Live model</label><input id="research-model" spellcheck="false"><button id="save-agent" class="primary">Save agent settings</button><p class="helper">Defaults: Gemini 3.5 Flash-Lite for planning and Gemini 3.8 Live for sourced lookups. Search access and quota depend on your project. Keep billing disabled for free-tier-only use; Zero cannot inspect or cap your provider bill.</p></div>
+      <div class="settings-card stack-form"><h2>Live companion</h2><p>Start once, then speak naturally without tapping each turn. Live audio goes to Gemini while the session is active, including over other apps. Stop or mute anytime.</p><p class="helper">Replies use your selected response language in Settings, even when you speak another language. Change language before starting a new live session.</p><label for="live-voice">Natural voice</label><select id="live-voice"><option value="Aoede">Aoede · breezy</option><option value="Leda">Leda · youthful</option><option value="Sulafat">Sulafat · warm</option><option value="Kore">Kore · firm</option><option value="Zephyr">Zephyr · bright</option></select><label for="live-model">Live audio model</label><input id="live-model" spellcheck="false"><label class="check-row"><input id="check-ins" type="checkbox" checked>Occasional playful check-ins</label><p class="helper">After about 3 quiet minutes in a live session, Zero can ask one light question. If you do not answer, she waits. Off when muted; at most 3 per session.</p><button id="save-live" class="primary">Save live preferences</button><p class="helper">The model is prompted for a soft, natural feminine delivery. Voice character varies by language. Live access has separate quotas; there is no silent fallback to the old phone voice. Sessions end after 15 minutes.</p></div>
+      <div class="settings-card stack-form" id="overlay-card"><h2>A little company, less clutter</h2><p>Only the character stays on screen. Drag her body to move; tap for a menu that hides after 10 seconds. Empty margins pass touches to the app underneath.</p><button id="overlay-permission" class="secondary">Allow display over other apps</button><button id="overlay-show" class="primary">Show companion</button><label for="overlay-size">Character height · 120–260 dp</label><input id="overlay-size" type="range" min="120" max="260" step="10" value="180"><label for="overlay-opacity">Opacity · capped for touch-through</label><input id="overlay-opacity" type="range" min="0.35" max="0.8" step="0.05" value="0.75"><button id="overlay-apply" class="secondary">Apply size & opacity</button><div class="live-controls"><button id="overlay-sit" class="secondary">Sit / perch</button><button id="overlay-stand" class="secondary">Stand</button></div><p class="helper">In Sit mode, drag her onto a logo or edge yourself. She stays there; this does not recognize or follow the logo. Her menu includes Wave, Dance, Calm, Corner, and Touch-through. In Touch-through mode, use notification → Controls to restore dragging.</p><h3>Find a quieter corner</h3><p>Optional screen permission enables local contrast analysis to look for less crowded side areas. This is experimental: it cannot understand logos, text, buttons or which content matters to you.</p><button id="screen-placement" class="secondary">Enable local screen placement</button><button id="screen-placement-stop" class="secondary">Stop screen access</button><p id="placement-status" class="helper">Screen access is off.</p><p class="helper">No screen pixels are saved or uploaded. Moves at most every 9 seconds; dragging pauses moves for a minute, sitting pins her. Screen access stops on lock, rotation or after 15 minutes. Some apps block overlays or capture.</p><button id="companion-stop" class="danger">Stop Zero & active task</button></div>
+      <form id="key-form" class="settings-card stack-form"><h2>Connect the conversation</h2><p>Use your own Gemini API key. Keep billing disabled if you want free-tier use only; availability and limits depend on your account.</p><label for="api-key">Gemini API key</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste here, never into chat"><span id="key-status" class="helper">No key saved</span><button class="primary">Save key</button><button id="remove-key" type="button" class="text-button">Remove saved key</button><p class="helper">Your key is encrypted on this phone. Google receives your prompts and saved memories; free-tier content may be used to improve its products. Agent tasks may read relevant notes and send those results to Gemini.</p></form>
+      <form id="settings-form" class="settings-card stack-form"><h2>Character & optional phone voice</h2><label for="companion-name">Companion name</label><input id="companion-name" maxlength="24"><label for="user-name">Your name (optional)</label><input id="user-name" maxlength="40"><label for="language">Always reply in</label><select id="language"><option value="en-IN">English</option><option value="hi-IN">Hindi</option></select><p class="helper">Input language: automatic where your speech provider supports it. Replies stay in your selected language. Telugu input support depends on that provider. The Talk button lets you review the transcript before sending.</p><details><summary>Companion personality</summary><div id="personality-fields" class="stack-form"></div></details><label for="voice">Voice on your phone</label><select id="voice"><option value="">System default</option></select><p class="helper">Choose a voice that sounds neutral to you. Voices vary by device; some use the internet. This version does not include a custom trained voice.</p><label for="rate">Speaking pace <span id="rate-value">0.90×</span></label><input id="rate" type="range" min="0.65" max="1.15" step="0.05"><button type="button" id="test-voice" class="secondary">Listen to this voice</button><button type="button" id="voice-settings" class="text-button">Android voice settings</button><label class="check-row"><input type="checkbox" id="auto-speak">Speak replies</label><label class="check-row"><input type="checkbox" id="motion">Gentle character motion</label><label for="model">Gemini model</label><input id="model" spellcheck="false"><button class="primary">Save preferences</button></form>
+      <div class="settings-card stack-form"><h2>Your space</h2><p>Zero is an AI character. Expressions are animated responses, not evidence of feelings or consciousness. This version can converse live, float over other apps, keep approved memories, make notes, and schedule local reminders.</p><p class="helper">The most recent 100 messages stay on this device; up to 24 recent dialogue messages within a 24,000-character budget go to Gemini. There is no cloud backup. Uninstalling removes local data.</p><button id="clear-chat" class="secondary">Start a fresh conversation</button><button id="reset" class="danger">Erase all local data & key</button><p class="helper">3D model: VRM1 Constraint Twist Sample © 2022 pixiv Inc., VRM Public License 1.0. Runtime: Three.js and three-vrm (MIT). This is a licensed sample avatar; an exclusive original character remains a separate art deliverable.</p><span class="version">Zero 0.5 · development preview</span></div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-button active" data-tab="talk" aria-current="page"><span aria-hidden="true">◌</span>Talk</button>
+    <button class="nav-button" data-tab="memory"><span aria-hidden="true">◇</span>Memory</button>
+    <button class="nav-button" data-tab="things"><span aria-hidden="true">☷</span>Things</button>
+    <button class="nav-button" data-tab="tasks"><span aria-hidden="true">✦</span>Tasks</button>
+    <button class="nav-button" data-tab="settings"><span aria-hidden="true">⚙</span>Settings</button>
+  </nav>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="language-dialog" aria-labelledby="language-title"><form id="language-setup" class="stack-form"><h2 id="language-title">Hi. Before we start, how would you like me to speak with you?</h2><p>You can speak another language. My replies will stay in the language you choose.</p><label for="first-language">Response language / जवाब की भाषा</label><select id="first-language"><option value="en">English</option><option value="hi">Hindi / हिन्दी</option></select><button class="primary">Continue / आगे बढ़ें</button></form></dialog>
+<dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title">Are you sure?</h2><p id="confirm-description"></p><div class="dialog-actions"><button value="cancel" class="secondary">Keep it</button><button value="confirm" class="danger">Confirm</button></div></form></dialog>
+</body>
+</html>

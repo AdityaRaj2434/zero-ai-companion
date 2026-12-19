@@ -1,0 +1,17 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+*.apk
+.DS_Store
+node_modules/
+*.p12
+*.pfx
+*.idsig
+*.vrm
+app/libs/*.jar
+.env
+.env.*
+!.env.example
