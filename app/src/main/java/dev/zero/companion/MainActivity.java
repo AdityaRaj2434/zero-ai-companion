@@ -131,8 +131,8 @@ public class MainActivity extends Activity {
                         next.put("revision",current.optLong("revision",0)+1);vault.put("state",next.toString());resolve(id,next,null);
                     }break;
                 case "setKey":
-                    String key=arg.optString("key").trim();
-                    if(!key.isEmpty() && (key.length()<20 || key.length()>200 || !key.matches("[A-Za-z0-9_-]+"))) throw new IllegalArgumentException("That does not look like a Gemini API key.");
+                    String key=ApiKeyValidator.normalize(arg.optString("key"));
+                    if(!ApiKeyValidator.isAcceptable(key)) throw new IllegalArgumentException("That does not look like a Gemini API key.");
                     dataEpoch++;ResearchStore.invalidate();researchClient.cancel();if(CompanionService.instance!=null){CompanionService.instance.cancelAgent();CompanionService.instance.stopLive();}
                     vault.put("apiKey",key);resolve(id,!key.isEmpty(),null);break;
                 case "liveStatus": resolve(id,CompanionService.current(),null);break;

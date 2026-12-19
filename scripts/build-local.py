@@ -18,8 +18,8 @@ parser.add_argument('--android-jar', type=Path, required=True)
 parser.add_argument('--keystore', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--package', default='dev.zero.companion.test')
-parser.add_argument('--version-code', default='7')
-parser.add_argument('--version-name', default='0.6.0-test')
+parser.add_argument('--version-code', default='8')
+parser.add_argument('--version-name', default='0.6.1-test')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent.parent
 out = root / 'build' / 'manual'

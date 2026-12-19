@@ -4,7 +4,7 @@ Scope: static review of recovered v0.5.0 source zip + v0.4.1 APK. Not a full 30-
 
 | Area | Status | Notes |
 |---|---|---|
-| Hardcoded secrets | PASS (static scan) | No API-key/private-key patterns in source text or APK assets. Gemini key is user-entered, encrypted on-device (Vault). |
+| Hardcoded secrets | PASS (static scan) | No API-key/private-key patterns in source text or APK assets. Gemini key is user-entered, encrypted on-device (Vault). 0.6.1: key shape check (ApiKeyValidator) allows dotted new-format keys, trims paste whitespace, rejects other chars; key never logged. |
 | Cleartext traffic | PASS | `usesCleartextTraffic=false`; Gemini over HTTPS/WSS. |
 | Backup exposure | PASS | `allowBackup=false`, `fullBackupContent=false`. |
 | Exported components | PASS | Only MainActivity exported (launcher); service/receiver/evidence activity not exported. |

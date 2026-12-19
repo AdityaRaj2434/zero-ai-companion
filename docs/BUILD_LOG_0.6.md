@@ -54,3 +54,13 @@ Temurin JDK 17, Android build-tools 35 (android-15 folder), platform android-36-
 - Source: ~/workspace/zero-recovered/zero-android/ (decision.md, securityaudit.md, README updated)
 - Datasets: ~/workspace/zero-recovered/datasets/ (DATASETS.md, lexicon, held-out, samples)
 - Baseline logs: ~/workspace/zero-recovered/toolchain/*-baseline.log
+
+## Addendum: 0.6.1-test key-format fix (2026-12-20)
+- Bug: new AI Studio Gemini key rejected ("That does not look like a Gemini API key.") — validation regex rejected '.' in new-format (AQ.Ab...) keys.
+- Fix: ApiKeyValidator (trim paste; allow letters/digits/._-; length 20-200; empty clears), wired into MainActivity setKey; ApiKeyValidatorTest added to JVM suite list (fake keys only).
+- Version: 0.6.1-test, versionCode 8, package dev.zero.companion.test, same test keystore as 0.6.0-test (install-over, data preserved).
+- Node tests: 20/20 pass (core+motion). UI/DOM suites need playwright/jsdom modules.
+- JVM tests + APK build: pending approval to use the previously downloaded local toolchain (JDK/build-tools/keystore), flagged by an execution-risk check.
+- Approval granted by Aditya 2026-12-20 04:43 IST to use the toolchain. JVM suites: ALL PASS incl ApiKeyValidatorTest 11 checks (dotted new-format, legacy AIza, whitespace paste, invalid chars, bounds) + operator policy 36, simulations 11, decision 15, engine/store 32.
+- APK built: Zero-0.6.1-test.apk, 8,718,058 bytes, SHA-256 6de2f9445ec0076f20870f0d6cc3cf9860b9592df1c1ad80e350443e730337d5; badging dev.zero.companion.test / 0.6.1-test / code 8 / label Zero Test; v2+v3 signature verified; signer cert SHA-256 matches 0.6.0-test (install-over, data preserved).
+- First-run audit (fresh install path): no-key state shows "No key saved"; dotted key now accepted (validator test); settings defaults sane (en/Hindi selectable, chat gemini-2.5-flash-lite, live gemini-3.8-live + Aoede default voice, agent gemini-3.5-flash-lite — model-name regexes allow dots); Operator panel present in Tasks, accessibility service declared in manifest, Enable opens Accessibility settings with Settings fallback, overlay permission intent package-scoped. DOM UI suite not runnable in VM (jsdom absent) — same limitation as baseline; core+motion node tests pass.

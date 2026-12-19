@@ -1,6 +1,9 @@
-# Zero Android 0.6.0-test — Operator layer + correction learning (test build)
+# Zero Android 0.6.1-test — Operator layer + correction learning (test build)
 
 **Side-by-side test build:** applicationId `dev.zero.companion.test`, label "Zero Test". Installs beside the working Zero 0.4.1 without replacing it or touching its data. The original signing key was not in the recovered materials, so this build is signed with a new personal test key.
+
+## v0.6.1-test changes (20 Dec 2026)
+- **Gemini key fix:** new-format AI Studio keys containing a dot (AQ.Ab...) are now accepted; pasted whitespace is trimmed. Legacy AIza keys still work.
 
 ## v0.6.0-test changes (20 Dec 2026)
 - **Operator layer (pillar 2):** optional AccessibilityService ("Zero Operator") — open apps by name, tap visible labels, type drafts, scroll, home/back, screen snapshot. Enable in Tasks → Operator. Bounded, logged, cancellable (Stop button).
