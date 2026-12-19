@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="operator_description">Lets Zero open apps, tap visible buttons and type drafts for you when you ask. She stops before sending messages and never uses banking, payment, password or OTP screens. You can turn this off anytime.</string>
+    <string name="operator_label">Zero Operator (test)</string>
+</resources>

@@ -1,3 +1,16 @@
+# Zero Android 0.6.0-test — Operator layer + correction learning (test build)
+
+**Side-by-side test build:** applicationId `dev.zero.companion.test`, label "Zero Test". Installs beside the working Zero 0.4.1 without replacing it or touching its data. The original signing key was not in the recovered materials, so this build is signed with a new personal test key.
+
+## v0.6.0-test changes (20 Dec 2026)
+- **Operator layer (pillar 2):** optional AccessibilityService ("Zero Operator") — open apps by name, tap visible labels, type drafts, scroll, home/back, screen snapshot. Enable in Tasks → Operator. Bounded, logged, cancellable (Stop button).
+- **Autonomy tiers:** minor navigation/drafting alone; sending/commitments need exact-preview approval; money/delete/banking/payment/password/OTP are hard stops.
+- **WhatsApp draft flow:** open chat by exact contact name, type the draft, stop before Send; send only after your confirm.
+- **Correction learning (pillar 4 seed):** teach corrections in Memory or by typing "No, not like that: ..." in chat; stored locally, deletable, used in chat/task/live prompts.
+- **Typed decision layer:** Jev-style Choice/Score/Noul + confidence, implemented locally (no API key, no cost) for autonomy/intent/emotion/sensitivity; provider seam for Jev later.
+- **Slang/Hinglish lexicon:** 36KB on-device asset distilled from open-licensed samples (PHINC, COMI-LINGUA, GoEmotions, CLINC150, MASSIVE taxonomy); retrieved into prompts.
+- Agent tool steps raised 8 → 12 for multi-step phone tasks.
+
 # Zero Android 0.5 — language and conversation foundations
 
 This upgrade adds a bounded multi-step task runner and web-backed current information to the existing live voice, rigged character and compact Android overlay. It is a signed, installable development build. It has not been qualified for public Play Store release.

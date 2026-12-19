@@ -1,0 +1,1595 @@
+{
+  "version": "1.0.0",
+  "slang": [
+    {
+      "term": "arre yaar",
+      "meaning": "oh friend / mild frustration or appeal",
+      "normalized": "arre yaar",
+      "lang": "hinglish"
+    },
+    {
+      "term": "bhai",
+      "meaning": "brother/friend, informal address",
+      "normalized": "bhai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "behen",
+      "meaning": "sister/friend, informal address",
+      "normalized": "behen",
+      "lang": "hinglish"
+    },
+    {
+      "term": "mast",
+      "meaning": "great, enjoyable",
+      "normalized": "bahut badhiya",
+      "lang": "hinglish"
+    },
+    {
+      "term": "badhiya",
+      "meaning": "good, fine",
+      "normalized": "achha",
+      "lang": "hinglish"
+    },
+    {
+      "term": "bakwaas",
+      "meaning": "nonsense, rubbish",
+      "normalized": "bekar baat",
+      "lang": "hinglish"
+    },
+    {
+      "term": "jugaad",
+      "meaning": "clever workaround with limited resources",
+      "normalized": "jugaad / workaround",
+      "lang": "hinglish"
+    },
+    {
+      "term": "paisa vasool",
+      "meaning": "worth the money",
+      "normalized": "paisa vasool / value for money",
+      "lang": "hinglish"
+    },
+    {
+      "term": "timepass",
+      "meaning": "passing time, not serious",
+      "normalized": "timepass",
+      "lang": "hinglish"
+    },
+    {
+      "term": "bindass",
+      "meaning": "carefree, without worry",
+      "normalized": "bina tension ke",
+      "lang": "hinglish"
+    },
+    {
+      "term": "lafda",
+      "meaning": "trouble, dispute, messy situation",
+      "normalized": "jhanjhat / problem",
+      "lang": "hinglish"
+    },
+    {
+      "term": "panga",
+      "meaning": "trouble, confrontation",
+      "normalized": "panga / jhagda",
+      "lang": "hinglish"
+    },
+    {
+      "term": "scene kya hai",
+      "meaning": "what is the plan/situation",
+      "normalized": "plan kya hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "setting",
+      "meaning": "arrangement, fix, connection",
+      "normalized": "vyavastha / arrangement",
+      "lang": "hinglish"
+    },
+    {
+      "term": "chill kar",
+      "meaning": "relax, calm down",
+      "normalized": "shaant ho jao",
+      "lang": "hinglish"
+    },
+    {
+      "term": "tension mat le",
+      "meaning": "do not worry",
+      "normalized": "chinta mat karo",
+      "lang": "hinglish"
+    },
+    {
+      "term": "ho jayega",
+      "meaning": "it will get done",
+      "normalized": "ho jayega",
+      "lang": "hinglish"
+    },
+    {
+      "term": "pakka",
+      "meaning": "definitely, confirmed",
+      "normalized": "pakka / confirmed",
+      "lang": "hinglish"
+    },
+    {
+      "term": "shayad",
+      "meaning": "maybe",
+      "normalized": "shayad / maybe",
+      "lang": "hinglish"
+    },
+    {
+      "term": "kal",
+      "meaning": "tomorrow OR yesterday (context decides)",
+      "normalized": "kal (context: tomorrow/yesterday)",
+      "lang": "hinglish"
+    },
+    {
+      "term": "parso",
+      "meaning": "day after tomorrow OR day before yesterday",
+      "normalized": "parso (context decides)",
+      "lang": "hinglish"
+    },
+    {
+      "term": "abhi",
+      "meaning": "right now",
+      "normalized": "abhi / now",
+      "lang": "hinglish"
+    },
+    {
+      "term": "turant",
+      "meaning": "immediately",
+      "normalized": "turant / immediately",
+      "lang": "hinglish"
+    },
+    {
+      "term": "jaldi",
+      "meaning": "quickly, soon",
+      "normalized": "jaldi / soon",
+      "lang": "hinglish"
+    },
+    {
+      "term": "thoda der",
+      "meaning": "a little late / wait a bit",
+      "normalized": "thodi der",
+      "lang": "hinglish"
+    },
+    {
+      "term": "msg kar",
+      "meaning": "send a message",
+      "normalized": "message karo",
+      "lang": "hinglish"
+    },
+    {
+      "term": "ping kar",
+      "meaning": "message/call to get attention",
+      "normalized": "message karo",
+      "lang": "hinglish"
+    },
+    {
+      "term": "call laga",
+      "meaning": "make a call",
+      "normalized": "call karo",
+      "lang": "hinglish"
+    },
+    {
+      "term": "phone utha",
+      "meaning": "answer the phone",
+      "normalized": "phone uthao",
+      "lang": "hinglish"
+    },
+    {
+      "term": "bata na",
+      "meaning": "tell me please",
+      "normalized": "batao na",
+      "lang": "hinglish"
+    },
+    {
+      "term": "samajh gaya",
+      "meaning": "I understood (male speaker)",
+      "normalized": "samajh gaya",
+      "lang": "hinglish"
+    },
+    {
+      "term": "samajh gayi",
+      "meaning": "I understood (female speaker)",
+      "normalized": "samajh gayi",
+      "lang": "hinglish"
+    },
+    {
+      "term": "nahi samjha",
+      "meaning": "did not understand",
+      "normalized": "samajh nahi aaya",
+      "lang": "hinglish"
+    },
+    {
+      "term": "dobara bol",
+      "meaning": "say again",
+      "normalized": "phir se bolo",
+      "lang": "hinglish"
+    },
+    {
+      "term": "ruk ja",
+      "meaning": "wait, stop",
+      "normalized": "ruko",
+      "lang": "hinglish"
+    },
+    {
+      "term": "chal",
+      "meaning": "come on / let's go / okay",
+      "normalized": "chalo / theek hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "theek hai",
+      "meaning": "okay, fine",
+      "normalized": "theek hai / okay",
+      "lang": "hinglish"
+    },
+    {
+      "term": "accha",
+      "meaning": "okay / really? / good (tone decides)",
+      "normalized": "achha",
+      "lang": "hinglish"
+    },
+    {
+      "term": "haan ji",
+      "meaning": "yes, respectfully",
+      "normalized": "haan ji",
+      "lang": "hinglish"
+    },
+    {
+      "term": "nahi yaar",
+      "meaning": "no friend, soft refusal",
+      "normalized": "nahi yaar",
+      "lang": "hinglish"
+    },
+    {
+      "term": "kya baat hai",
+      "meaning": "wow / what is the matter",
+      "normalized": "kya baat hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "kya hua",
+      "meaning": "what happened",
+      "normalized": "kya hua",
+      "lang": "hinglish"
+    },
+    {
+      "term": "kyun bhai",
+      "meaning": "why, friend",
+      "normalized": "kyun",
+      "lang": "hinglish"
+    },
+    {
+      "term": "kab tak",
+      "meaning": "by when, how long",
+      "normalized": "kab tak",
+      "lang": "hinglish"
+    },
+    {
+      "term": "kahan hai",
+      "meaning": "where is it/he/she",
+      "normalized": "kahan hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "idhar aa",
+      "meaning": "come here",
+      "normalized": "idhar aao",
+      "lang": "hinglish"
+    },
+    {
+      "term": "udhar",
+      "meaning": "over there",
+      "normalized": "udhar",
+      "lang": "hinglish"
+    },
+    {
+      "term": "ghar pe",
+      "meaning": "at home",
+      "normalized": "ghar par",
+      "lang": "hinglish"
+    },
+    {
+      "term": "bahar hai",
+      "meaning": "is outside",
+      "normalized": "bahar hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "khana kha liya",
+      "meaning": "have eaten food",
+      "normalized": "khana kha liya",
+      "lang": "hinglish"
+    },
+    {
+      "term": "bhook lagi hai",
+      "meaning": "I am hungry",
+      "normalized": "bhook lagi hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "neend aa rahi hai",
+      "meaning": "I am sleepy",
+      "normalized": "neend aa rahi hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "thak gaya",
+      "meaning": "I am tired (male)",
+      "normalized": "thak gaya",
+      "lang": "hinglish"
+    },
+    {
+      "term": "thak gayi",
+      "meaning": "I am tired (female)",
+      "normalized": "thak gayi",
+      "lang": "hinglish"
+    },
+    {
+      "term": "sar dard",
+      "meaning": "headache",
+      "normalized": "sar dard",
+      "lang": "hinglish"
+    },
+    {
+      "term": "tabiyat kharab",
+      "meaning": "feeling unwell",
+      "normalized": "tabiyat kharab hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "dawai",
+      "meaning": "medicine",
+      "normalized": "dawai / medicine",
+      "lang": "hinglish"
+    },
+    {
+      "term": "paisa",
+      "meaning": "money",
+      "normalized": "paisa / money",
+      "lang": "hinglish"
+    },
+    {
+      "term": "mehenga",
+      "meaning": "expensive",
+      "normalized": "mehenga",
+      "lang": "hinglish"
+    },
+    {
+      "term": "sasta",
+      "meaning": "cheap",
+      "normalized": "sasta",
+      "lang": "hinglish"
+    },
+    {
+      "term": "free hai kya",
+      "meaning": "are you free / is it free (context)",
+      "normalized": "free ho kya",
+      "lang": "hinglish"
+    },
+    {
+      "term": "busy hu",
+      "meaning": "I am busy",
+      "normalized": "busy hoon",
+      "lang": "hinglish"
+    },
+    {
+      "term": "meeting hai",
+      "meaning": "there is a meeting",
+      "normalized": "meeting hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "kaam ho gaya",
+      "meaning": "work is done",
+      "normalized": "kaam ho gaya",
+      "lang": "hinglish"
+    },
+    {
+      "term": "kaam baki hai",
+      "meaning": "work is pending",
+      "normalized": "kaam baki hai",
+      "lang": "hinglish"
+    },
+    {
+      "term": "bhool gaya",
+      "meaning": "I forgot (male)",
+      "normalized": "bhool gaya",
+      "lang": "hinglish"
+    },
+    {
+      "term": "yaad dila dena",
+      "meaning": "remind me",
+      "normalized": "yaad dila dena",
+      "lang": "hinglish"
+    },
+    {
+      "term": "note kar le",
+      "meaning": "make a note",
+      "normalized": "note kar lo",
+      "lang": "hinglish"
+    },
+    {
+      "term": "list bana de",
+      "meaning": "make a list",
+      "normalized": "list banao",
+      "lang": "hinglish"
+    },
+    {
+      "term": "dhundh de",
+      "meaning": "find/search for me",
+      "normalized": "dhoondho",
+      "lang": "hinglish"
+    },
+    {
+      "term": "bhej de",
+      "meaning": "send it",
+      "normalized": "bhejo",
+      "lang": "hinglish"
+    },
+    {
+      "term": "le aa",
+      "meaning": "bring it",
+      "normalized": "le aao",
+      "lang": "hinglish"
+    },
+    {
+      "term": "dekh le",
+      "meaning": "check/see it",
+      "normalized": "dekh lo",
+      "lang": "hinglish"
+    },
+    {
+      "term": "sun na",
+      "meaning": "listen please",
+      "normalized": "suno na",
+      "lang": "hinglish"
+    },
+    {
+      "term": "abe",
+      "meaning": "hey (very informal, can sound rude)",
+      "normalized": "abe (informal)",
+      "lang": "hinglish"
+    },
+    {
+      "term": "yaar",
+      "meaning": "friend, softener",
+      "normalized": "yaar",
+      "lang": "hinglish"
+    },
+    {
+      "term": "dost",
+      "meaning": "friend",
+      "normalized": "dost",
+      "lang": "hinglish"
+    },
+    {
+      "term": "sir ji",
+      "meaning": "respectful address to a man",
+      "normalized": "sir ji",
+      "lang": "hinglish"
+    },
+    {
+      "term": "madam ji",
+      "meaning": "respectful address to a woman",
+      "normalized": "madam ji",
+      "lang": "hinglish"
+    },
+    {
+      "term": "धन्यवाद",
+      "meaning": "thank you",
+      "normalized": "dhanyavaad / thank you",
+      "lang": "hindi"
+    },
+    {
+      "term": "मुझे याद दिलाना",
+      "meaning": "remind me",
+      "normalized": "mujhe yaad dilana",
+      "lang": "hindi"
+    },
+    {
+      "term": "कल मिलते हैं",
+      "meaning": "see you tomorrow",
+      "normalized": "kal milte hain",
+      "lang": "hindi"
+    },
+    {
+      "term": "ठीक है",
+      "meaning": "okay",
+      "normalized": "theek hai",
+      "lang": "hindi"
+    },
+    {
+      "term": "क्या हाल है",
+      "meaning": "how are you",
+      "normalized": "kya haal hai",
+      "lang": "hindi"
+    },
+    {
+      "term": "बहुत बढ़िया",
+      "meaning": "very good",
+      "normalized": "bahut badhiya",
+      "lang": "hindi"
+    },
+    {
+      "term": "थोड़ा रुको",
+      "meaning": "wait a little",
+      "normalized": "thoda ruko",
+      "lang": "hindi"
+    },
+    {
+      "term": "समझ नहीं आया",
+      "meaning": "did not understand",
+      "normalized": "samajh nahi aaya",
+      "lang": "hindi"
+    }
+  ],
+  "hinglishPhrases": [
+    {
+      "phrase": "ajay ko message kar meeting plan",
+      "meaning": "message Ajay about the meeting plan",
+      "intent": "message_contact"
+    },
+    {
+      "phrase": "meeting plan ajay ko bhej de",
+      "meaning": "send the meeting plan to Ajay",
+      "intent": "message_contact"
+    },
+    {
+      "phrase": "kal subah yaad dila dena dawai",
+      "meaning": "remind me tomorrow morning about medicine",
+      "intent": "reminder"
+    },
+    {
+      "phrase": "whatsapp khol de",
+      "meaning": "open WhatsApp",
+      "intent": "open_app"
+    },
+    {
+      "phrase": "youtube chala de",
+      "meaning": "open/play YouTube",
+      "intent": "open_app"
+    },
+    {
+      "phrase": "mummy ko call laga de",
+      "meaning": "call mother",
+      "intent": "call_contact"
+    },
+    {
+      "phrase": "call kar de rahul ko abhi",
+      "meaning": "call Rahul now",
+      "intent": "call_contact"
+    },
+    {
+      "phrase": "note kar le ye wala point",
+      "meaning": "note this point",
+      "intent": "note"
+    },
+    {
+      "phrase": "likh le list me doodh",
+      "meaning": "add milk to the list",
+      "intent": "note"
+    },
+    {
+      "phrase": "search kar de train timing patna",
+      "meaning": "search train timing for Patna",
+      "intent": "search"
+    },
+    {
+      "phrase": "google kar le iska matlab",
+      "meaning": "search its meaning",
+      "intent": "search"
+    },
+    {
+      "phrase": "meeting fix kar kal 5 baje ajay ke saath",
+      "meaning": "fix meeting tomorrow 5pm with Ajay",
+      "intent": "meeting_plan"
+    },
+    {
+      "phrase": "kal milna hai team se plan bana",
+      "meaning": "plan tomorrow's team meeting",
+      "intent": "meeting_plan"
+    },
+    {
+      "phrase": "nahi nahi woh wala nahi dusra wala",
+      "meaning": "no, not that one, the other one (correction)",
+      "intent": "correction"
+    },
+    {
+      "phrase": "galat samjha tumne phir se suno",
+      "meaning": "you misunderstood, listen again",
+      "intent": "correction"
+    },
+    {
+      "phrase": "namaste kaise ho",
+      "meaning": "hello, how are you",
+      "intent": "greeting"
+    },
+    {
+      "phrase": "good morning bhai kya haal",
+      "meaning": "good morning friend, how are you",
+      "intent": "greeting"
+    },
+    {
+      "phrase": "man bahut udas hai aaj",
+      "meaning": "feeling very sad today",
+      "intent": "emotion_support"
+    },
+    {
+      "phrase": "tension ho rahi hai exam ki",
+      "meaning": "anxious about the exam",
+      "intent": "emotion_support"
+    },
+    {
+      "phrase": "bahut khush hu aaj result aa gaya",
+      "meaning": "very happy, result came",
+      "intent": "emotion_support"
+    },
+    {
+      "phrase": "gussa aa raha hai uski baat pe",
+      "meaning": "angry at what he/she said",
+      "intent": "emotion_support"
+    },
+    {
+      "phrase": "thak gaya hu yaar aaj",
+      "meaning": "tired today friend",
+      "intent": "emotion_support"
+    },
+    {
+      "phrase": "bhai scene kya hai kal ka",
+      "meaning": "friend what is tomorrow's plan",
+      "intent": "meeting_plan"
+    },
+    {
+      "phrase": "pakka kal aa raha hai na",
+      "meaning": "you are definitely coming tomorrow, right",
+      "intent": "meeting_plan"
+    },
+    {
+      "phrase": "shayad late ho jaunga traffic hai",
+      "meaning": "maybe I will be late, traffic",
+      "intent": "message_contact"
+    },
+    {
+      "phrase": "thoda der lagega ruk ja",
+      "meaning": "will take a little time, wait",
+      "intent": "message_contact"
+    },
+    {
+      "phrase": "ho jayega tension mat le",
+      "meaning": "it will be done, do not worry",
+      "intent": "emotion_support"
+    },
+    {
+      "phrase": "jugaad kar le kuch bhai",
+      "meaning": "find some workaround friend",
+      "intent": "search"
+    },
+    {
+      "phrase": "paisa vasool movie thi mast",
+      "meaning": "movie was worth money, great",
+      "intent": "greeting"
+    },
+    {
+      "phrase": "bakwaas band kar kaam ki baat kar",
+      "meaning": "stop nonsense, talk work",
+      "intent": "correction"
+    },
+    {
+      "phrase": "lafda ho gaya office me",
+      "meaning": "trouble happened in office",
+      "intent": "emotion_support"
+    },
+    {
+      "phrase": "bindass reh sab theek hoga",
+      "meaning": "stay carefree, all will be fine",
+      "intent": "emotion_support"
+    },
+    {
+      "phrase": "mujhe kal 7 baje utha dena",
+      "meaning": "wake me tomorrow at 7",
+      "intent": "reminder"
+    },
+    {
+      "phrase": "alarm laga de subah 6 ka",
+      "meaning": "set alarm for 6 morning",
+      "intent": "reminder"
+    },
+    {
+      "phrase": "reminder daal de bill bharna hai",
+      "meaning": "set reminder to pay bill",
+      "intent": "reminder"
+    },
+    {
+      "phrase": "photo bhej de usko whatsapp pe",
+      "meaning": "send photo to him/her on WhatsApp",
+      "intent": "message_contact"
+    },
+    {
+      "phrase": "location bhej de ghar ki",
+      "meaning": "send home location",
+      "intent": "message_contact"
+    },
+    {
+      "phrase": "bol de usko main aa raha hu",
+      "meaning": "tell him/her I am coming",
+      "intent": "message_contact"
+    },
+    {
+      "phrase": "puch le usse free hai kya kal",
+      "meaning": "ask him/her if free tomorrow",
+      "intent": "message_contact"
+    },
+    {
+      "phrase": "jawab de de uske message ka",
+      "meaning": "reply to his/her message",
+      "intent": "message_contact"
+    },
+    {
+      "phrase": "insta khol ke dekh message aaya kya",
+      "meaning": "open Instagram and check message",
+      "intent": "open_app"
+    },
+    {
+      "phrase": "maps khol de rasta dekhna hai",
+      "meaning": "open Maps, need route",
+      "intent": "open_app"
+    },
+    {
+      "phrase": "camera khol photo leni hai",
+      "meaning": "open camera, take photo",
+      "intent": "open_app"
+    },
+    {
+      "phrase": "gallery me dhundh woh photo",
+      "meaning": "search that photo in gallery",
+      "intent": "search"
+    },
+    {
+      "phrase": "net pe dekh price kya hai iska",
+      "meaning": "check price online",
+      "intent": "search"
+    },
+    {
+      "phrase": "kaun hai ye banda search kar",
+      "meaning": "search who this person is",
+      "intent": "search"
+    },
+    {
+      "phrase": "note bana de aaj ke kaam ki list",
+      "meaning": "make note/list of today's work",
+      "intent": "note"
+    },
+    {
+      "phrase": "diary me likh de aaj ka din",
+      "meaning": "write today in diary",
+      "intent": "note"
+    },
+    {
+      "phrase": "galti ho gayi sorry dobara karta hu",
+      "meaning": "mistake happened, sorry, redoing",
+      "intent": "correction"
+    },
+    {
+      "phrase": "mera matlab woh nahi tha",
+      "meaning": "that is not what I meant",
+      "intent": "correction"
+    }
+  ],
+  "emotionCues": [
+    {
+      "cue": "bahut khush hu",
+      "emotion": "joy",
+      "intensity": 3
+    },
+    {
+      "cue": "mast lag raha hai",
+      "emotion": "joy",
+      "intensity": 2
+    },
+    {
+      "cue": "dil khush ho gaya",
+      "emotion": "joy",
+      "intensity": 3
+    },
+    {
+      "cue": "man udas hai",
+      "emotion": "sadness",
+      "intensity": 3
+    },
+    {
+      "cue": "rona aa raha hai",
+      "emotion": "sadness",
+      "intensity": 3
+    },
+    {
+      "cue": "akela lag raha hai",
+      "emotion": "sadness",
+      "intensity": 2
+    },
+    {
+      "cue": "gussa aa raha hai",
+      "emotion": "anger",
+      "intensity": 3
+    },
+    {
+      "cue": "dimag kharab ho gaya",
+      "emotion": "anger",
+      "intensity": 3
+    },
+    {
+      "cue": "bakwaas band kar",
+      "emotion": "anger",
+      "intensity": 2
+    },
+    {
+      "cue": "dar lag raha hai",
+      "emotion": "fear",
+      "intensity": 3
+    },
+    {
+      "cue": "tension ho rahi hai",
+      "emotion": "nervousness",
+      "intensity": 3
+    },
+    {
+      "cue": "ghabrahat ho rahi hai",
+      "emotion": "nervousness",
+      "intensity": 2
+    },
+    {
+      "cue": "arre wah kya baat hai",
+      "emotion": "surprise",
+      "intensity": 2
+    },
+    {
+      "cue": "sach me kya",
+      "emotion": "surprise",
+      "intensity": 2
+    },
+    {
+      "cue": "ye kaise ho gaya",
+      "emotion": "surprise",
+      "intensity": 2
+    },
+    {
+      "cue": "bahut pyaar hai tumse",
+      "emotion": "love",
+      "intensity": 3
+    },
+    {
+      "cue": "miss kar raha hu",
+      "emotion": "love",
+      "intensity": 2
+    },
+    {
+      "cue": "miss kar rahi hu",
+      "emotion": "love",
+      "intensity": 2
+    },
+    {
+      "cue": "dhanyavaad bhai madad ke liye",
+      "emotion": "gratitude",
+      "intensity": 2
+    },
+    {
+      "cue": "thank you so much yaar",
+      "emotion": "gratitude",
+      "intensity": 2
+    },
+    {
+      "cue": "excited hu kal ke liye",
+      "emotion": "excitement",
+      "intensity": 3
+    },
+    {
+      "cue": "intezaar nahi ho raha",
+      "emotion": "excitement",
+      "intensity": 2
+    },
+    {
+      "cue": "umeed thi par nahi hua",
+      "emotion": "disappointment",
+      "intensity": 2
+    },
+    {
+      "cue": "dil toot gaya",
+      "emotion": "disappointment",
+      "intensity": 3
+    },
+    {
+      "cue": "pareshan kar raha hai",
+      "emotion": "annoyance",
+      "intensity": 2
+    },
+    {
+      "cue": "tang aa gaya hu",
+      "emotion": "annoyance",
+      "intensity": 3
+    },
+    {
+      "cue": "chain mil gaya ab",
+      "emotion": "relief",
+      "intensity": 2
+    },
+    {
+      "cue": "shukar hai ho gaya",
+      "emotion": "relief",
+      "intensity": 2
+    },
+    {
+      "cue": "garv hai mujhe tum par",
+      "emotion": "pride",
+      "intensity": 2
+    },
+    {
+      "cue": "sharam aa rahi hai",
+      "emotion": "embarrassment",
+      "intensity": 2
+    },
+    {
+      "cue": "samajh nahi aa raha kya karu",
+      "emotion": "confusion",
+      "intensity": 2
+    },
+    {
+      "cue": "confuse ho gaya hu",
+      "emotion": "confusion",
+      "intensity": 2
+    },
+    {
+      "cue": "tum theek ho na fikar ho rahi hai",
+      "emotion": "caring",
+      "intensity": 2
+    },
+    {
+      "cue": "dhyaan rakho apna",
+      "emotion": "caring",
+      "intensity": 1
+    },
+    {
+      "cue": "sab theek ho jayega umeed hai",
+      "emotion": "optimism",
+      "intensity": 2
+    },
+    {
+      "cue": "kal behtar hoga",
+      "emotion": "optimism",
+      "intensity": 1
+    },
+    {
+      "cue": "thak gaya hu bas sona hai",
+      "emotion": "sadness",
+      "intensity": 1
+    },
+    {
+      "cue": "neend aa rahi hai bahut",
+      "emotion": "neutral",
+      "intensity": 1
+    },
+    {
+      "cue": "bhook lagi hai khana chahiye",
+      "emotion": "neutral",
+      "intensity": 1
+    },
+    {
+      "cue": "theek hu bas aise hi",
+      "emotion": "neutral",
+      "intensity": 1
+    },
+    {
+      "cue": "bahut bura laga uski baat",
+      "emotion": "sadness",
+      "intensity": 2
+    },
+    {
+      "cue": "chidh ho rahi hai awaaz se",
+      "emotion": "annoyance",
+      "intensity": 2
+    },
+    {
+      "cue": "nafrat hai jhooth se",
+      "emotion": "anger",
+      "intensity": 2
+    },
+    {
+      "cue": "afsoos hai galti par",
+      "emotion": "remorse",
+      "intensity": 2
+    },
+    {
+      "cue": "sorry yaar galti ho gayi",
+      "emotion": "remorse",
+      "intensity": 2
+    },
+    {
+      "cue": "pachta raha hu",
+      "emotion": "remorse",
+      "intensity": 3
+    },
+    {
+      "cue": "khushi se pagal ho gaya",
+      "emotion": "excitement",
+      "intensity": 3
+    },
+    {
+      "cue": "wah bhai kamaal kar diya",
+      "emotion": "admiration",
+      "intensity": 3
+    },
+    {
+      "cue": "respect hai tumhare liye",
+      "emotion": "admiration",
+      "intensity": 2
+    },
+    {
+      "cue": "man nahi lag raha kaam me",
+      "emotion": "sadness",
+      "intensity": 2
+    },
+    {
+      "cue": "dil ghabra raha hai result se",
+      "emotion": "nervousness",
+      "intensity": 3
+    },
+    {
+      "cue": "shaant lag raha hai ab",
+      "emotion": "relief",
+      "intensity": 2
+    }
+  ],
+  "intentExamples": [
+    {
+      "text": "whatsapp khol de",
+      "intent": "open_app",
+      "slots": {
+        "app": "WhatsApp"
+      }
+    },
+    {
+      "text": "youtube open kar",
+      "intent": "open_app",
+      "slots": {
+        "app": "YouTube"
+      }
+    },
+    {
+      "text": "maps chala de",
+      "intent": "open_app",
+      "slots": {
+        "app": "Maps"
+      }
+    },
+    {
+      "text": "insta khol ke dikha",
+      "intent": "open_app",
+      "slots": {
+        "app": "Instagram"
+      }
+    },
+    {
+      "text": "camera khol photo leni hai",
+      "intent": "open_app",
+      "slots": {
+        "app": "Camera"
+      }
+    },
+    {
+      "text": "gallery khol de",
+      "intent": "open_app",
+      "slots": {
+        "app": "Gallery"
+      }
+    },
+    {
+      "text": "settings me le chal",
+      "intent": "open_app",
+      "slots": {
+        "app": "Settings"
+      }
+    },
+    {
+      "text": "chrome khol search karna hai",
+      "intent": "open_app",
+      "slots": {
+        "app": "Chrome"
+      }
+    },
+    {
+      "text": "ajay ko message kar meeting plan",
+      "intent": "message_contact",
+      "slots": {
+        "contact": "Ajay",
+        "topic": "meeting plan"
+      }
+    },
+    {
+      "text": "mummy ko msg kar de khana kha liya",
+      "intent": "message_contact",
+      "slots": {
+        "contact": "Mummy",
+        "message": "khana kha liya"
+      }
+    },
+    {
+      "text": "rahul ko bol de late ho jaunga",
+      "intent": "message_contact",
+      "slots": {
+        "contact": "Rahul",
+        "message": "late ho jaunga"
+      }
+    },
+    {
+      "text": "priya ko whatsapp kar photo bhej di",
+      "intent": "message_contact",
+      "slots": {
+        "contact": "Priya",
+        "message": "photo bhej di"
+      }
+    },
+    {
+      "text": "bhai ko ping kar kahan hai",
+      "intent": "message_contact",
+      "slots": {
+        "contact": "Bhai",
+        "message": "kahan hai"
+      }
+    },
+    {
+      "text": "usko jawab de de haan aa raha hu",
+      "intent": "message_contact",
+      "slots": {
+        "message": "haan aa raha hu"
+      }
+    },
+    {
+      "text": "sneha ko message kar kal milte hain",
+      "intent": "message_contact",
+      "slots": {
+        "contact": "Sneha",
+        "message": "kal milte hain"
+      }
+    },
+    {
+      "text": "team ko bol de meeting kal hai",
+      "intent": "message_contact",
+      "slots": {
+        "contact": "team",
+        "message": "meeting kal hai"
+      }
+    },
+    {
+      "text": "mummy ko call laga de",
+      "intent": "call_contact",
+      "slots": {
+        "contact": "Mummy"
+      }
+    },
+    {
+      "text": "rahul ko phone kar abhi",
+      "intent": "call_contact",
+      "slots": {
+        "contact": "Rahul",
+        "time": "now"
+      }
+    },
+    {
+      "text": "ajay ko call kar ke puch le",
+      "intent": "call_contact",
+      "slots": {
+        "contact": "Ajay"
+      }
+    },
+    {
+      "text": "ghar pe call laga de",
+      "intent": "call_contact",
+      "slots": {
+        "contact": "ghar"
+      }
+    },
+    {
+      "text": "doctor ko call kar appointment ke liye",
+      "intent": "call_contact",
+      "slots": {
+        "contact": "doctor",
+        "topic": "appointment"
+      }
+    },
+    {
+      "text": "papa ko phone mila de",
+      "intent": "call_contact",
+      "slots": {
+        "contact": "Papa"
+      }
+    },
+    {
+      "text": "dost ko call kar scene puch",
+      "intent": "call_contact",
+      "slots": {
+        "contact": "dost"
+      }
+    },
+    {
+      "text": "kal subah 7 baje yaad dila dena",
+      "intent": "reminder",
+      "slots": {
+        "time": "kal subah 7 baje"
+      }
+    },
+    {
+      "text": "dawai ka reminder laga de raat ko",
+      "intent": "reminder",
+      "slots": {
+        "topic": "dawai",
+        "time": "raat"
+      }
+    },
+    {
+      "text": "bill bharne ka yaad dila dena parso",
+      "intent": "reminder",
+      "slots": {
+        "topic": "bill",
+        "time": "parso"
+      }
+    },
+    {
+      "text": "alarm laga de 6 baje ka",
+      "intent": "reminder",
+      "slots": {
+        "time": "6 baje"
+      }
+    },
+    {
+      "text": "meeting se pehle yaad dila dena",
+      "intent": "reminder",
+      "slots": {
+        "topic": "meeting"
+      }
+    },
+    {
+      "text": "birthday yaad dila dena dost ka",
+      "intent": "reminder",
+      "slots": {
+        "topic": "birthday"
+      }
+    },
+    {
+      "text": "note kar le ye address",
+      "intent": "note",
+      "slots": {
+        "topic": "address"
+      }
+    },
+    {
+      "text": "list bana de bazaar ki",
+      "intent": "note",
+      "slots": {
+        "topic": "bazaar list"
+      }
+    },
+    {
+      "text": "likh le doodh anda bread",
+      "intent": "note",
+      "slots": {
+        "items": "doodh, anda, bread"
+      }
+    },
+    {
+      "text": "diary me note kar aaj ka kaam",
+      "intent": "note",
+      "slots": {
+        "topic": "aaj ka kaam"
+      }
+    },
+    {
+      "text": "idea note kar le app wala",
+      "intent": "note",
+      "slots": {
+        "topic": "app idea"
+      }
+    },
+    {
+      "text": "number likh le iska",
+      "intent": "note",
+      "slots": {
+        "topic": "number"
+      }
+    },
+    {
+      "text": "search kar train timing patna ki",
+      "intent": "search",
+      "slots": {
+        "query": "train timing Patna"
+      }
+    },
+    {
+      "text": "google kar is shabd ka matlab",
+      "intent": "search",
+      "slots": {
+        "query": "shabd ka matlab"
+      }
+    },
+    {
+      "text": "net pe dekh is phone ka price",
+      "intent": "search",
+      "slots": {
+        "query": "phone price"
+      }
+    },
+    {
+      "text": "dhundh de achha hotel hyderabad me",
+      "intent": "search",
+      "slots": {
+        "query": "hotel Hyderabad"
+      }
+    },
+    {
+      "text": "mausam kaisa hai kal search kar",
+      "intent": "search",
+      "slots": {
+        "query": "mausam kal"
+      }
+    },
+    {
+      "text": "ye gaana kaun sa hai dhundh",
+      "intent": "search",
+      "slots": {
+        "query": "gaana"
+      }
+    },
+    {
+      "text": "meeting fix kar kal 5 baje ajay se",
+      "intent": "meeting_plan",
+      "slots": {
+        "contact": "Ajay",
+        "time": "kal 5 baje"
+      }
+    },
+    {
+      "text": "kal team ke saath milna hai plan bana",
+      "intent": "meeting_plan",
+      "slots": {
+        "contact": "team",
+        "time": "kal"
+      }
+    },
+    {
+      "text": "sunday ko doston se milne ka plan kar",
+      "intent": "meeting_plan",
+      "slots": {
+        "time": "Sunday"
+      }
+    },
+    {
+      "text": "office meeting kab hai bata",
+      "intent": "meeting_plan",
+      "slots": {
+        "topic": "office meeting"
+      }
+    },
+    {
+      "text": "ajay ke saath chai pe milna fix kar",
+      "intent": "meeting_plan",
+      "slots": {
+        "contact": "Ajay",
+        "topic": "chai"
+      }
+    },
+    {
+      "text": "nahi woh wala nahi dusra wala",
+      "intent": "correction",
+      "slots": {}
+    },
+    {
+      "text": "galat samjha mera matlab ye tha",
+      "intent": "correction",
+      "slots": {}
+    },
+    {
+      "text": "ruk ruk pehle wala cancel kar",
+      "intent": "correction",
+      "slots": {}
+    },
+    {
+      "text": "sorry naam galat bola rahul hai",
+      "intent": "correction",
+      "slots": {
+        "contact": "Rahul"
+      }
+    },
+    {
+      "text": "time 5 nahi 6 baje hai sudhaar le",
+      "intent": "correction",
+      "slots": {
+        "time": "6 baje"
+      }
+    },
+    {
+      "text": "woh message mat bhej ruk ja",
+      "intent": "correction",
+      "slots": {}
+    },
+    {
+      "text": "namaste kaise ho",
+      "intent": "greeting",
+      "slots": {}
+    },
+    {
+      "text": "good morning bhai",
+      "intent": "greeting",
+      "slots": {}
+    },
+    {
+      "text": "hello zero kya haal hai",
+      "intent": "greeting",
+      "slots": {}
+    },
+    {
+      "text": "ram ram bhai sahab",
+      "intent": "greeting",
+      "slots": {}
+    },
+    {
+      "text": "salaam kaise ho dost",
+      "intent": "greeting",
+      "slots": {}
+    },
+    {
+      "text": "hey kya kar rahi ho",
+      "intent": "greeting",
+      "slots": {}
+    },
+    {
+      "text": "man udas hai baat kar na",
+      "intent": "emotion_support",
+      "slots": {
+        "emotion": "sadness"
+      }
+    },
+    {
+      "text": "tension ho rahi hai exam ki",
+      "intent": "emotion_support",
+      "slots": {
+        "emotion": "nervousness",
+        "topic": "exam"
+      }
+    },
+    {
+      "text": "bahut khush hu result aa gaya",
+      "intent": "emotion_support",
+      "slots": {
+        "emotion": "joy",
+        "topic": "result"
+      }
+    },
+    {
+      "text": "gussa aa raha hai shaant kar de",
+      "intent": "emotion_support",
+      "slots": {
+        "emotion": "anger"
+      }
+    },
+    {
+      "text": "thak gaya hu aaj bahut",
+      "intent": "emotion_support",
+      "slots": {
+        "emotion": "tired"
+      }
+    },
+    {
+      "text": "akela lag raha hai saath de na",
+      "intent": "emotion_support",
+      "slots": {
+        "emotion": "sadness"
+      }
+    },
+    {
+      "text": "dar lag raha hai kal interview hai",
+      "intent": "emotion_support",
+      "slots": {
+        "emotion": "fear",
+        "topic": "interview"
+      }
+    },
+    {
+      "text": "miss kar raha hu ghar ko",
+      "intent": "emotion_support",
+      "slots": {
+        "emotion": "love",
+        "topic": "ghar"
+      }
+    }
+  ],
+  "styleExamples": [
+    {
+      "context": "close friend, informal Hinglish chat",
+      "reply": "arre bhai kal pakka milte hain, tension mat le",
+      "style": "hinglish_informal"
+    },
+    {
+      "context": "mother, respectful Hindi",
+      "reply": "haan mummy, khana kha liya hai, aap chinta mat karo",
+      "style": "hindi_respectful"
+    },
+    {
+      "context": "father, respectful Hindi",
+      "reply": "ji papa, kal subah call kar dunga",
+      "style": "hindi_respectful"
+    },
+    {
+      "context": "office manager, formal English",
+      "reply": "Good morning sir, I will share the update by 5 PM today.",
+      "style": "english_formal"
+    },
+    {
+      "context": "client, formal English",
+      "reply": "Thank you for your message. I will confirm the meeting time shortly.",
+      "style": "english_formal"
+    },
+    {
+      "context": "colleague, polite Hinglish",
+      "reply": "bhai, kal wali meeting 5 baje fix kar dein kya?",
+      "style": "hinglish_polite"
+    },
+    {
+      "context": "sister, warm Hinglish",
+      "reply": "behen, photo bhej di hai, dekh le na",
+      "style": "hinglish_warm"
+    },
+    {
+      "context": "elder relative, respectful Hinglish",
+      "reply": "namaste chacha ji, kal ghar aa raha hu",
+      "style": "hinglish_respectful"
+    },
+    {
+      "context": "friend upset, supportive Hinglish",
+      "reply": "yaar samajh sakta hu, main yahin hu, bata kya hua",
+      "style": "hinglish_supportive"
+    },
+    {
+      "context": "friend happy news, excited Hinglish",
+      "reply": "arre wah bhai! bahut badhiya, party pakki",
+      "style": "hinglish_excited"
+    },
+    {
+      "context": "teacher, formal Hindi",
+      "reply": "namaste sir, mujhe kal ki class ke baare me puchna tha",
+      "style": "hindi_formal"
+    },
+    {
+      "context": "shopkeeper, polite Hinglish",
+      "reply": "bhaiya, ye wala kitne ka hai? thoda kam kar do na",
+      "style": "hinglish_polite"
+    },
+    {
+      "context": "unknown number, cautious English",
+      "reply": "Hello, may I know who this is?",
+      "style": "english_cautious"
+    },
+    {
+      "context": "team group, clear Hinglish",
+      "reply": "sab log kal 10 baje meeting ke liye ready rehna",
+      "style": "hinglish_clear"
+    },
+    {
+      "context": "close friend late apology",
+      "reply": "sorry yaar, traffic me phas gaya, thoda der lagega",
+      "style": "hinglish_apology"
+    },
+    {
+      "context": "mother health check",
+      "reply": "mummy dawai le li aapne? tabiyat kaisi hai ab",
+      "style": "hindi_caring"
+    },
+    {
+      "context": "formal email closing",
+      "reply": "Regards, Aditya",
+      "style": "english_formal"
+    },
+    {
+      "context": "casual goodbye friend",
+      "reply": "chal bhai, kal milte hain, dhyaan rakhna",
+      "style": "hinglish_casual"
+    }
+  ]
+}

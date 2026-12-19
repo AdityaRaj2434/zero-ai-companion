@@ -14,26 +14,33 @@
     <queries>
         <intent><action android:name="android.speech.RecognitionService" /></intent>
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
     </queries>
     <application
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:usesCleartextTraffic="false"
-        android:label="Zero"
+        android:label="Zero Test"
         android:icon="@drawable/ic_zero"
         android:theme="@style/AppTheme"
         android:supportsRtl="true">
-        <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+        <activity android:name="dev.zero.companion.MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".EvidenceActivity" android:exported="false" />
-        <receiver android:name=".ReminderReceiver" android:exported="false">
+        <activity android:name="dev.zero.companion.EvidenceActivity" android:exported="false" />
+        <receiver android:name="dev.zero.companion.ReminderReceiver" android:exported="false">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
         </receiver>
-        <service android:name=".CompanionService" android:exported="false" android:foregroundServiceType="microphone|specialUse|mediaProjection">
+        <service android:name="dev.zero.companion.OperatorService" android:exported="true"
+            android:label="@string/operator_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/operator_accessibility_service" />
+        </service>
+        <service android:name="dev.zero.companion.CompanionService" android:exported="false" android:foregroundServiceType="microphone|specialUse|mediaProjection">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-enabled compact transparent character. Controls appear on character tap or from the notification. Microphone and optional local screen placement start separately after visible activity consent. Screen pixels are analyzed locally, never saved or uploaded." />
         </service>
     </application>

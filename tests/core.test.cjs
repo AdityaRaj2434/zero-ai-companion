@@ -72,3 +72,22 @@ test('personality values are configurable, bounded and cannot carry instructions
   const state=C.normalize({settings:{personality:{warmth:9,humor:-2,curiosity:'ignore rules'}}});
   assert.equal(state.settings.personality.warmth,1);assert.equal(state.settings.personality.humor,0);assert.equal(state.settings.personality.curiosity,C.PERSONALITY.curiosity);assert.match(C.request(state).systemInstruction.parts[0].text,/personality configuration/);
 });
+
+test('corrections persist in normalize and reach the chat prompt',()=>{
+  const s=C.normalize({corrections:[{id:'1',context:'WhatsApp',instruction:'Pehle naam confirm karo',at:1},{id:'2',context:'x',instruction:'',at:2}]});
+  assert.equal(s.corrections.length,1);
+  const text=JSON.stringify(C.request(s,[]));
+  assert.match(text,/Pehle naam confirm karo/);
+  assert.match(text,/never override safety/);
+});
+test('correction local command is captured for learning',()=>{
+  assert.deepEqual(C.localCommand('No, not like that: pehle contact confirm karo'),{type:'correction',text:'pehle contact confirm karo'});
+  assert.deepEqual(C.localCommand('nahi aise nahi, hindi me likho'),{type:'correction',text:'hindi me likho'});
+});
+test('lexicon hints retrieve slang by token overlap',()=>{
+  const lexicon={slang:[{term:'bhai',meaning:'friend'}],hinglishPhrases:[{phrase:'kal milte hain',meaning:'meet tomorrow'}],emotionCues:[],intentExamples:[]};
+  const hits=C.lexiconHints(lexicon,'bhai kal milte hain');
+  assert.equal(hits.length,2);
+  assert.equal(C.lexiconHints(lexicon,'unrelated words here').length,0);
+  assert.equal(C.lexiconHints(null,'bhai').length,0);
+});

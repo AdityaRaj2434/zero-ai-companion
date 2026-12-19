@@ -14,7 +14,7 @@ import android.net.Uri;
 import org.json.*;
 import java.util.*;
 
-/** User-started foreground companion. Screen capture is a separate explicit opt-in; no boot start or accessibility automation. */
+/** User-started foreground companion. Screen capture and operator accessibility are separate explicit opt-ins; no boot start. */
 public class CompanionService extends Service {
     static final String SHOW="dev.zero.SHOW",LIVE="dev.zero.LIVE",STOP="dev.zero.STOP",MUTE="dev.zero.MUTE",CONTROLS="dev.zero.CONTROLS",SCREEN="dev.zero.SCREEN",AGENT="dev.zero.AGENT";
     static volatile CompanionService instance;
@@ -67,6 +67,7 @@ public class CompanionService extends Service {
         JSONObject state=new JSONObject(vault.get("state","{}"));
         JSONObject settings=state.optJSONObject("settings");if(settings==null)settings=new JSONObject();
         JSONArray memories=new JSONArray();JSONArray stored=state.optJSONArray("memories");if(stored!=null)for(int i=0;i<stored.length();i++)memories.put(stored.getJSONObject(i).optString("text"));
+        JSONArray corr=state.optJSONArray("corrections");if(corr!=null)for(int i=0;i<corr.length();i++){JSONObject c=corr.getJSONObject(i);memories.put("User correction rule ("+c.optString("context","general")+"): "+c.optString("instruction",""));}
         userText="";assistantText="";pending=null;nextTurn=true;final long epoch=++liveEpoch;
         session=new LiveSession(this,new LiveSession.Listener(){
             public void status(String value){main.post(()->{if(!currentLive(epoch))return;status=value;paint();});}
@@ -160,7 +161,10 @@ public class CompanionService extends Service {
         if(Arrays.asList("completed","needs_input","failed","limited","cancelled","interrupted","partial","needs_user").contains(value))label="Task "+value+" · open Tasks for results";
         if(session==null){status=label;paint();}else if(!agentActive()&&!lastTaskNotice.equals(state.optString("id")+value)){lastTaskNotice=state.optString("id")+value;String answer=state.optString("answer");session.actionResult("Task status: "+value+". "+(answer.length()>1800?answer.substring(0,1800):answer)+". Full steps and search sources are in Tasks. Do not claim external app handoffs were completed.");}foreground(session!=null);if(!agentActive()&&floating==null&&session==null&&!capturing)stopSelf();
     }));}
-    void startAgent(String goal)throws Exception{ensureAgent();JSONObject state=new JSONObject(vault.get("state","{}"));JSONObject settings=state.optJSONObject("settings");agent.start(goal,settings==null?new JSONObject():settings);foreground(session!=null);}
+    void startAgent(String goal)throws Exception{ensureAgent();JSONObject state=new JSONObject(vault.get("state","{}"));JSONObject settings=state.optJSONObject("settings");if(settings==null)settings=new JSONObject();else settings=new JSONObject(settings.toString());
+        JSONArray corr=state.optJSONArray("corrections");if(corr!=null)settings.put("_corrections",corr);
+        try(java.io.InputStream in=getAssets().open("zero-lexicon.json")){java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();byte[] buf=new byte[8192];int n;while((n=in.read(buf))!=-1)bytes.write(buf,0,n);settings.put("_lexicon",Lexicon.hints(new JSONObject(bytes.toString("UTF-8")),goal,12));}catch(Exception ignored){}
+        agent.start(goal,settings);foreground(session!=null);}
     void approveAgent(String taskId,String approvalId,boolean accepted,Activity activity)throws Exception{ensureAgent();agent.approve(taskId,approvalId,accepted,activity);}
     void clearAgentHistory()throws Exception{if(agentActive())throw new IllegalStateException("Cancel the active task first.");if(agent!=null){agent.close();agent=null;}vault.put("agentCurrent","{}");vault.put("agentHistory","[]");ResearchStore.clear(this);lastEvidenceId="";}
     void shutdownWork(){liveEpoch++;if(agent!=null){agent.close();agent=null;}if(session!=null){session.close();session=null;}stopPlacement("Stopped");}

@@ -24,8 +24,10 @@ final class AgentEngine {
     synchronized(this){if(!running(id))return;task.put("progress",choice.getString("summary"));persist();}
     String kind=choice.getString("kind");if(!kind.equals("tool")){finish(id,kind.equals("finish")?"completed":"needs_input",choice.getString("answer"));return;}
     String tool=choice.getString("tool");
-    synchronized(this){if(!running(id))return;if(task.getInt("steps")>=8){finish(id,"limited","Reached the 8-step limit. Completed steps and results remain below.");return;}task.put("steps",task.getInt("steps")+1);
-      if(AgentProtocol.WRITE.contains(tool)){choice.put("approvalId",UUID.randomUUID().toString());task.put("pending",choice).put("status","waiting");persist();return;}
+    synchronized(this){if(!running(id))return;if(task.getInt("steps")>=12){finish(id,"limited","Reached the 12-step limit. Completed steps and results remain below.");return;}task.put("steps",task.getInt("steps")+1);
+      OperatorPolicy.Tier tier=OperatorPolicy.classify(tool,choice.getJSONObject("args"));
+      if(tier==OperatorPolicy.Tier.STOP){task.put("steps",task.getInt("steps"));append(choice,new JSONObject().put("status","blocked").put("error",OperatorPolicy.stopReason(tool,choice.getJSONObject("args"))));continue;}
+      if(tier==OperatorPolicy.Tier.CONFIRM||AgentProtocol.WRITE.contains(tool)){choice.put("approvalId",UUID.randomUUID().toString());task.put("pending",choice).put("status","waiting");persist();return;}
       if(tool.equals("web_search")){int count=task.getInt("searches");if(count>=3){append(choice,new JSONObject().put("error","Search limit reached: 3 lookups per task."));continue;}task.put("searches",count+1);}persist();
     }
     JSONObject result;try{result=read(id,tool,choice.getJSONObject("args"),settings);}catch(InterruptedException e){throw e;}catch(Exception e){result=new JSONObject().put("error",safeError(e));}
@@ -39,6 +41,10 @@ final class AgentEngine {
    case "web_search":long storeEpoch=ResearchStore.epoch();JSONObject e=research.search(vault.get("apiKey",""),settings.optString("researchModel","gemini-3.8-live"),args.getString("query"),LanguagePolicy.selected(settings));synchronized(this){if(!running(id)||Thread.currentThread().isInterrupted()||!ResearchStore.saveIfCurrent(context,e,storeEpoch))throw new InterruptedException();}return ResearchEvidence.forModel(e);
    case "read_notes":case "read_memories":JSONObject state=new JSONObject(vault.get("state","{}"));JSONArray data=state.optJSONArray(tool.equals("read_notes")?"notes":"memories"),items=new JSONArray();String q=args.optString("query").toLowerCase(Locale.ROOT);if(data!=null)for(int i=0;i<data.length()&&items.length()<12;i++){JSONObject item=data.getJSONObject(i);String text=item.optString("text");if(!q.isEmpty()&&!text.toLowerCase(Locale.ROOT).contains(q))continue;items.put(new JSONObject().put("id",item.optString("id")).put("text",text.length()>1500?text.substring(0,1500)+" [truncated]":text));}return new JSONObject().put("items",items).put("limit",12);
    case "list_reminders":return new JSONObject().put("items",ReminderReceiver.list(context));
+   case "operator_snapshot":case "operator_home":case "operator_back":case "operator_open_app":
+   case "operator_tap_text":case "operator_type_text":case "operator_scroll":
+    if(OperatorService.instance==null)throw new IllegalStateException("Operator access is off. Open Zero Tasks and enable Zero Operator in Android Accessibility settings first.");
+    return OperatorService.instance.execute(tool,args);
    default:throw new IllegalArgumentException("Unknown read tool.");
   }
  }
@@ -59,6 +65,10 @@ final class AgentEngine {
    String key=tool.equals("remember")?"memories":"notes";synchronized(Vault.class){JSONObject state=new JSONObject(vault.get("state","{}"));JSONArray items=state.optJSONArray(key);if(items==null)items=new JSONArray();if(items.length()>=(key.equals("notes")?60:40))throw new IllegalStateException("Local list is full.");String id=UUID.randomUUID().toString();items.put(new JSONObject().put("id",id).put("text",args.getString("text")).put("at",System.currentTimeMillis()));state.put(key,items).put("revision",state.optLong("revision",0)+1);vault.put("state",state.toString());return new JSONObject().put("status","saved").put("id",id).put("message",key.equals("notes")?"Note saved in Zero.":"Memory saved in Zero.");}
   }
   if(tool.equals("set_reminder")){if(Build.VERSION.SDK_INT>=33&&context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED)throw new IllegalStateException("Allow Zero notifications before setting reminders.");if(!((NotificationManager)context.getSystemService(Context.NOTIFICATION_SERVICE)).areNotificationsEnabled())throw new IllegalStateException("Zero notifications are disabled.");JSONObject r=ReminderReceiver.add(context,args.getString("text"),args.getInt("minutes"));return new JSONObject().put("status","scheduled").put("reminder",r).put("message","Local inexact reminder scheduled; Android may delay delivery.");}
+  if(tool.equals("operator_send")){
+   if(OperatorService.instance==null)throw new IllegalStateException("Operator access is off, so nothing was sent.");
+   return OperatorService.instance.execute("operator_send",args);
+  }
   if(activity==null)throw new IllegalStateException("Open Zero to confirm this app handoff.");Intent intent;
   switch(tool){
    case "open_url":intent=new Intent(Intent.ACTION_VIEW,Uri.parse(AgentProtocol.publicUrl(args.getString("url"))));break;
@@ -72,7 +82,7 @@ final class AgentEngine {
  private synchronized void append(JSONObject action,JSONObject result)throws Exception{task.getJSONArray("history").put(new JSONObject().put("at",System.currentTimeMillis()).put("tool",action.optString("tool")).put("args",action.optJSONObject("args")).put("result",result));persist();}
  private synchronized void finish(String id,String status,String answer){if(closed||!id.equals(task.optString("id"))||!active())return;try{if(status.equals("completed")){boolean incomplete=false,handoff=false;JSONArray history=task.optJSONArray("history");if(history!=null)for(int i=0;i<history.length();i++){JSONObject r=history.getJSONObject(i).optJSONObject("result");if(r==null)continue;incomplete|=r.has("error")||r.optString("status").matches("failed|denied|unverified")||r.has("verified")&&!r.optBoolean("verified");handoff|=r.optString("status").equals("handed_off");}if(incomplete)status="partial";else if(handoff)status="needs_user";}task.put("status",status).put("answer",answer).put("finishedAt",System.currentTimeMillis());task.remove("pending");persist();}catch(Exception ignored){}}
  private void persist()throws Exception{vault.put("agentCurrent",task.toString());JSONArray old=new JSONArray(vault.get("agentHistory","[]")),out=new JSONArray().put(task);for(int i=0;i<old.length()&&out.length()<10;i++){JSONObject item=old.getJSONObject(i);if(!item.optString("id").equals(task.optString("id")))out.put(item);}vault.put("agentHistory",out.toString());listener.changed(snapshot());}
- synchronized void cancel(){if(!active())return;try{task.put("status","cancelled").put("answer","Cancelled. Already completed actions remain recorded; no new actions will run.").put("finishedAt",System.currentTimeMillis());task.remove("pending");persist();}catch(Exception ignored){}api.cancel();research.cancel();if(future!=null)future.cancel(true);}
+ synchronized void cancel(){OperatorService.requestStop();if(!active())return;try{task.put("status","cancelled").put("answer","Cancelled. Already completed actions remain recorded; no new actions will run.").put("finishedAt",System.currentTimeMillis());task.remove("pending");persist();}catch(Exception ignored){}api.cancel();research.cancel();if(future!=null)future.cancel(true);}
  private synchronized void expire(String id){if(!id.equals(task.optString("id"))||!active())return;finish(id,"limited","Task reached its 10-minute limit. Pending actions were not executed; completed steps remain recorded.");api.cancel();research.cancel();if(future!=null)future.cancel(true);}
  synchronized void close(){cancel();closed=true;timer.shutdownNow();api.close();research.close();worker.shutdownNow();}
  private static String safeError(Exception e){String text=e.getMessage();return text==null?"Task could not continue. Check connection and model settings.":text.length()>500?text.substring(0,500):text;}

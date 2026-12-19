@@ -123,7 +123,7 @@ public class MainActivity extends Activity {
                 case "bootstrap":
                     resolve(id,new JSONObject().put("state",new JSONObject(vault.get("state","{}")))
                         .put("keyConfigured",!vault.get("apiKey","").isEmpty()).put("voices",voices())
-                        .put("reminders",ReminderReceiver.list(this)).put("research",ResearchStore.list(this)).put("native",true),null);break;
+                        .put("reminders",ReminderReceiver.list(this)).put("research",ResearchStore.list(this)).put("lexicon",lexicon()).put("native",true),null);break;
                 case "save":
                     synchronized(Vault.class){
                         JSONObject next=arg.getJSONObject("state"), current=new JSONObject(vault.get("state","{}"));
@@ -172,6 +172,32 @@ public class MainActivity extends Activity {
                 case "agentApprove":
                     if(!foreground||CompanionService.instance==null)throw new IllegalStateException("Open Zero to review this task.");
                     CompanionService.instance.approveAgent(arg.optString("taskId"),arg.optString("approvalId"),arg.optBoolean("accept"),this);resolve(id,true,null);break;
+                case "operatorStatus":resolve(id,OperatorService.status(this),null);break;
+                case "operatorSettings":
+                    try{startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));}
+                    catch(Exception e){startActivity(new Intent(Settings.ACTION_SETTINGS));}
+                    resolve(id,true,null);break;
+                case "operatorStop":OperatorService.requestStop();if(CompanionService.instance!=null)CompanionService.instance.cancelAgent();resolve(id,true,null);break;
+                case "operatorCommand":operatorAsync(id,()->{
+                    JSONObject parsed=OperatorPolicy.parseCommand(arg.optString("text",""));
+                    if(OperatorService.instance==null)throw new IllegalStateException("Operator access is off. Tap Enable operator and turn on Zero Operator in Accessibility settings.");
+                    OperatorService.clearStop();
+                    return OperatorService.instance.execute(parsed.getString("tool"),parsed.getJSONObject("args"));
+                });break;
+                case "operatorAction":operatorAsync(id,()->{
+                    if(OperatorService.instance==null)throw new IllegalStateException("Operator access is off. Tap Enable operator and turn on Zero Operator in Accessibility settings.");
+                    OperatorService.clearStop();
+                    return OperatorService.instance.execute(arg.optString("tool",""),arg.optJSONObject("args")==null?new JSONObject():arg.getJSONObject("args"));
+                });break;
+                case "operatorWhatsAppDraft":operatorAsync(id,()->{
+                    if(OperatorService.instance==null)throw new IllegalStateException("Operator access is off. Tap Enable operator and turn on Zero Operator in Accessibility settings.");
+                    return OperatorService.instance.whatsappDraft(arg.optString("contact",""),arg.optString("message",""));
+                });break;
+                case "operatorConfirmSend":operatorAsync(id,()->{
+                    if(OperatorService.instance==null)throw new IllegalStateException("Operator access is off, so nothing was sent.");
+                    OperatorService.clearStop();
+                    return OperatorService.instance.execute("operator_send",new JSONObject().put("contact",arg.optString("contact","")).put("text",arg.optString("message","")));
+                });break;
                 case "webLookup":webLookup(id,arg.optString("query"));break;
                 case "viewEvidence":ResearchStore.get(this,arg.optString("id"));startActivity(new Intent(this,EvidenceActivity.class).putExtra("evidenceId",arg.getString("id")));resolve(id,true,null);break;
                 case "openSource":startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(AgentProtocol.publicUrl(arg.optString("url")))));resolve(id,true,null);break;
@@ -228,6 +254,19 @@ public class MainActivity extends Activity {
                 default: resolve(id,null,"This action is not available.");
             }
         } catch(Exception e){resolve(id,null,e.getMessage()==null?"Zero could not complete that action.":e.getMessage());}
+    }
+    private JSONObject lexicon(){
+        try(java.io.InputStream in=getAssets().open("zero-lexicon.json")){
+            java.io.ByteArrayOutputStream bytes=new java.io.ByteArrayOutputStream();byte[] buf=new byte[8192];int n;
+            while((n=in.read(buf))!=-1)bytes.write(buf,0,n);
+            return new JSONObject(bytes.toString("UTF-8"));
+        }catch(Exception e){return new JSONObject();}
+    }
+    private interface OperatorCall{JSONObject run()throws Exception;}
+    private void operatorAsync(String id,OperatorCall call){
+        network.execute(()->{try{resolve(id,call.run(),null);}
+            catch(InterruptedException e){resolve(id,null,"Stopped by you.");}
+            catch(Exception e){resolve(id,null,e.getMessage()==null?"Operator action failed.":e.getMessage());}});
     }
     private void webLookup(String id,String query)throws Exception{
         AgentProtocol.limited(query,1000);String key=vault.get("apiKey","");JSONObject state=new JSONObject(vault.get("state","{}"));JSONObject settings=state.optJSONObject("settings");String model=settings==null?"gemini-3.8-live":settings.optString("researchModel","gemini-3.8-live");

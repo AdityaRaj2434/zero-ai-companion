@@ -33,3 +33,13 @@ final class ReminderReceiver {
  static JSONArray list(Context c){return items;}
  static JSONObject add(Context c,String text,int minutes)throws Exception{JSONObject r=new JSONObject().put("text",text).put("minutes",minutes);items.put(r);return r;}
 }
+final class OperatorService {
+ static OperatorService instance;static int calls;static boolean stopped;
+ static void requestStop(){stopped=true;}
+ JSONObject execute(String tool,JSONObject args)throws Exception{
+  calls++;
+  if(OperatorPolicy.classify(tool,args)==OperatorPolicy.Tier.STOP)
+   return new JSONObject().put("status","blocked").put("message",OperatorPolicy.stopReason(tool,args));
+  return new JSONObject().put("status","done").put("message","Fake operator executed "+tool);
+ }
+}

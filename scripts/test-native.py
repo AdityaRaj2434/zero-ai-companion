@@ -10,8 +10,8 @@ root=Path(__file__).resolve().parents[1]
 src=root/'app/src/main/java/dev/zero/companion'
 out=root/'build/jvm-tests'
 out.mkdir(parents=True,exist_ok=True)
-classes=['LanguagePolicy','AgentProtocol','SafeCalculator','ResearchEvidence','ResearchStore','AgentEngine','LiveProtocol','PlacementPlanner']
-tests=['LanguagePolicyTest','AgentProtocolTest','AgentEngineTest','LiveProtocolTest','PlacementPlannerTest']
+classes=['LanguagePolicy','OperatorPolicy','DecisionEngine','AgentProtocol','SafeCalculator','ResearchEvidence','ResearchStore','AgentEngine','LiveProtocol','PlacementPlanner']
+tests=['LanguagePolicyTest','OperatorPolicyTest','OperatorSimulationTest','DecisionEngineTest','AgentProtocolTest','AgentEngineTest','LiveProtocolTest','PlacementPlannerTest']
 files=[src/(c+'.java') for c in classes]+[root/'tests'/(c+'.java') for c in tests]+sorted((root/'tests/jvm-stubs').rglob('*.java'))
 subprocess.run(['java','com.sun.tools.javac.Main','-cp',str(a.json_jar.resolve()),'-d',str(out),*map(str,files)],check=True)
 for c in tests:

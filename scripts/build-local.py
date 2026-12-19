@@ -17,6 +17,9 @@ parser.add_argument('--build-tools', type=Path, required=True)
 parser.add_argument('--android-jar', type=Path, required=True)
 parser.add_argument('--keystore', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--package', default='dev.zero.companion.test')
+parser.add_argument('--version-code', default='7')
+parser.add_argument('--version-name', default='0.6.0-test')
 args = parser.parse_args()
 root = Path(__file__).resolve().parent.parent
 out = root / 'build' / 'manual'
@@ -34,11 +37,16 @@ def run(*cmd):
 run(tools/'aapt2', 'compile', '--dir', root/'app/src/main/res', '-o', out/'resources.zip')
 ET.register_namespace('android', 'http://schemas.android.com/apk/res/android')
 manifest = ET.parse(root/'app/src/main/AndroidManifest.xml')
-manifest.getroot().set('package', 'dev.zero.companion')
+manifest.getroot().set('package', args.package)
 manifest.write(out/'AndroidManifest.xml', encoding='utf-8', xml_declaration=True)
 run(tools/'aapt2', 'link', '-I', android, '--manifest', out/'AndroidManifest.xml',
-    '--min-sdk-version', '26', '--target-sdk-version', '36', '--version-code', '6', '--version-name', '0.5.0',
+    '--min-sdk-version', '26', '--target-sdk-version', '36', '--version-code', args.version_code, '--version-name', args.version_name,
     '-A', root/'app/src/main/assets', '--java', out/'generated', '-o', out/'unsigned.apk', out/'resources.zip')
+# R class must stay in the source package even for the side-by-side test applicationId.
+for generated in (out/'generated').rglob('R.java'):
+    text = generated.read_text()
+    text = text.replace('package ' + args.package + ';', 'package dev.zero.companion;')
+    generated.write_text(text)
 sources = sorted((root/'app/src/main/java').rglob('*.java')) + sorted((out/'generated').rglob('*.java'))
 libraries = sorted((root/'app/libs').glob('*.jar'))
 run('java', 'com.sun.tools.javac.Main', '-encoding', 'UTF-8', '-source', '8', '-target', '8',

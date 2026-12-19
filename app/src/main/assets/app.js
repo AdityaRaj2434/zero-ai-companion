@@ -5,7 +5,7 @@
   for(const key of Object.keys(C.PERSONALITY)){const label=document.createElement('label');label.htmlFor='personality-'+key;label.textContent=key[0].toUpperCase()+key.slice(1);const input=document.createElement('input');input.id='personality-'+key;input.type='range';input.min='0';input.max='1';input.step='.05';$('personality-fields').append(label,input);}
   const isNative = !!window.ZeroNative;
   let state=C.normalize(), keyConfigured=false, currentTab='talk', busy=false, listening=false;
-  let voices=[], reminders=[], emotion='calm', toastTimer, editMemoryId=null, editNoteId=null;
+  let voices=[], reminders=[], emotion='calm', toastTimer, editMemoryId=null, editNoteId=null, lexicon={}, waPending=null;
   let generation=0, sequence=0, pendingSuggestions=[], previewState={}, liveState={live:false}, agentState={}, agentSignature='';
   const calls=new Map(),evidenceCache=new Map();
   function native(method,args={}) {
@@ -14,6 +14,7 @@
       if(method==='save'){previewState=args.state;return Promise.resolve(true);}
       if(method==='voices'||method==='reminders')return Promise.resolve([]);
       if(method==='agentStatus')return Promise.resolve({task:{},history:[],research:[]});
+      if(method==='operatorStatus')return Promise.resolve({enabled:false,connected:false,currentPackage:'',log:[]});
       if(method==='liveStatus')return Promise.resolve({live:false,status:'Install the Android app for live voice and overlay.'});
       if(method==='reset'){previewState={};return Promise.resolve(true);}
       if(method==='stopSpeech'||method==='stopListen')return Promise.resolve(true);
@@ -21,7 +22,7 @@
     }
     return new Promise((resolve,reject)=>{
       const id=String(++sequence);
-      const timer=setTimeout(()=>{calls.delete(id);reject(new Error('That action timed out. Please try again.'));},method==='chat'?75000:['listen','liveStart','screenPlacement','webLookup'].includes(method)?90000:10000);
+      const timer=setTimeout(()=>{calls.delete(id);reject(new Error('That action timed out. Please try again.'));},method==='chat'?75000:['listen','liveStart','screenPlacement','webLookup','operatorCommand','operatorAction','operatorWhatsAppDraft','operatorConfirmSend'].includes(method)?90000:10000);
       calls.set(id,{resolve,reject,timer});
       try{window.ZeroNative.call(id,method,JSON.stringify(args));}
       catch(e){clearTimeout(timer);calls.delete(id);reject(e);}
@@ -59,9 +60,9 @@
     currentTab=name;
     for(const p of ['talk','memory','things','tasks','settings'])$(p+'-panel').hidden=p!==name;
     document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle('active',active);active?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
-    if(name==='memory')renderMemories();
+    if(name==='memory'){renderMemories();renderCorrections();}
     if(name==='things'){renderNotes();refreshReminders();}
-    if(name==='settings')renderSettings();if(name==='tasks')pollAgent();
+    if(name==='settings')renderSettings();if(name==='tasks'){pollAgent();pollOperator();}
   }
   window.ZeroApp={back(){if($('confirm-dialog').open){$('confirm-dialog').close('cancel');return true;}if(currentTab!=='talk'){tab('talk');return true;}return false;}};
   function renderBrand(){
@@ -113,6 +114,37 @@
     await save({...state,notes:existing?state.notes.map(n=>n.id===existing?{...n,text}:n):[...state.notes,{id:id(),text,at:Date.now()}]});
     renderNotes();
   }
+  async function addCorrection(context,instruction){
+    instruction=instruction.trim();if(!instruction)throw new Error('Write the correction first.');
+    if(state.corrections.length>=40)throw new Error('You have 40 corrections. Delete one in Memory first.');
+    await save({...state,corrections:[...state.corrections,{id:id(),context:(context||'general').trim()||'general',instruction,at:Date.now()}]});
+    renderCorrections();
+  }
+  function renderCorrections(){
+    const list=$('correction-list');if(!list)return;list.replaceChildren();
+    if(!state.corrections.length)list.append(node('div','No corrections yet. When Zero makes a mistake, teach her here or type in chat: “No, not like that: …”','empty'));
+    for(const c of state.corrections.slice().reverse()){
+      const card=node('article',undefined,'item-card');
+      card.append(node('small',c.context),node('p',c.instruction));
+      const actions=node('div',undefined,'card-actions');
+      actions.append(button('Delete correction',async()=>{
+        if(await confirm('Delete this correction?','Zero will stop following it.')){await save({...state,corrections:state.corrections.filter(item=>item.id!==c.id)});renderCorrections();}
+      }));card.append(actions);list.append(card);
+    }
+  }
+  async function pollOperator(){
+    try{
+      const status=await native('operatorStatus');
+      $('operator-status').textContent=status.enabled
+        ?'Operator is ON'+(status.currentPackage?' · current app: '+status.currentPackage:'')+'. Zero can open apps and type drafts; she stops before sending.'
+        :'Operator is OFF. Tap Enable operator, then turn on “Zero Operator (test)” in Android Accessibility settings.';
+      const log=$('operator-log');log.replaceChildren();
+      for(const entry of (status.log||[]).slice(0,12)){
+        const li=node('li');li.append(node('strong',entry.tool+' · '+entry.status),node('p',entry.message));log.append(li);
+      }
+      if(!(status.log||[]).length)log.append(node('li','No operator actions yet.'));
+    }catch{}
+  }
   async function perform(action){
     switch(action.type){
       case 'memory':await addMemory(action.text);return 'Saved that memory. You can edit or forget it in Memory.';
@@ -123,6 +155,7 @@
         return `Reminder set for about ${action.minutes} minute${action.minutes===1?'':'s'} from now. Android may delay it to save battery.`;
       }
       case 'search':await native('search',{query:action.text});return 'Opened the search in your browser. I cannot read its results from here.';
+      case 'correction':await addCorrection('general',action.text);return 'Seekh liya. I saved that correction and will follow it next time. You can see or delete it in Memory.';
       default:throw new Error('That action is not supported.');
     }
   }
@@ -143,7 +176,7 @@
       } else if($('use-web').checked||C.needsFreshInfo(text)){
         setMood('thoughtful','Checking current sources…');const evidence=await native('webLookup',{query:text});if(epoch!==generation)return;evidenceCache.set(evidence.id,evidence);await append('assistant',evidence.answer,evidence.id);setMood(evidence.verified?'happy':'thoughtful');toast(evidence.verified?'Sourced result. Open Sources for evidence and search suggestions.':'No source-backed current answer was verified.');
       } else {
-        const raw=await native('chat',{model:state.settings.model,request:C.request(state)});
+        const raw=await native('chat',{model:state.settings.model,request:C.request(state,C.lexiconHints(lexicon,text))});
         if(epoch!==generation)return;
         const result=C.parseReply(raw.text,state.settings.preferred_response_language);
         await append('assistant',result.reply);setMood(result.mood);
@@ -291,6 +324,36 @@
       $('task-history').replaceChildren();for(const old of current.history||[]){if(old.id===t.id)continue;const d=node('details');d.append(node('summary',old.goal+' · '+old.status),node('p',old.answer||old.progress||''));for(const step of old.history||[])d.append(node('p',step.tool+': '+JSON.stringify(step.result)));$('task-history').append(d);}
     }catch{}
   }
+  $('correction-save').addEventListener('click',guard(async()=>{
+    await addCorrection($('correction-context').value,$('correction-text').value);
+    $('correction-text').value='';toast('Correction saved. Zero will follow it next time.');
+  }));
+  $('operator-enable').addEventListener('click',guard(async()=>{await native('operatorSettings');toast('Turn on “Zero Operator (test)” in Accessibility, then come back.');}));
+  $('operator-stop').addEventListener('click',guard(async()=>{await native('operatorStop');waPending=null;$('wa-confirm').hidden=true;toast('Operator stopped.');await pollOperator();}));
+  $('operator-home').addEventListener('click',guard(async()=>{const r=await native('operatorAction',{tool:'operator_home',args:{}});toast(r.message);await pollOperator();}));
+  $('operator-back').addEventListener('click',guard(async()=>{const r=await native('operatorAction',{tool:'operator_back',args:{}});toast(r.message);await pollOperator();}));
+  $('operator-whatsapp').addEventListener('click',guard(async()=>{const r=await native('operatorAction',{tool:'operator_open_app',args:{app:'WhatsApp'}});toast(r.message);await pollOperator();}));
+  $('operator-run').addEventListener('click',guard(async()=>{
+    const r=await native('operatorCommand',{text:$('operator-command').value});
+    toast(r.message);await pollOperator();
+  }));
+  $('wa-draft').addEventListener('click',guard(async()=>{
+    const contact=$('wa-contact').value.trim(),message=$('wa-message').value.trim();
+    const r=await native('operatorWhatsAppDraft',{contact,message});
+    toast(r.message);await pollOperator();
+    if(r.status==='awaiting_confirm'){
+      waPending={contact,message};
+      $('wa-confirm-text').textContent='Send this to '+contact+'? “'+message+'” — the draft is typed in WhatsApp. Nothing is sent until you tap Yes.';
+      $('wa-confirm').hidden=false;
+    }
+  }));
+  $('wa-send').addEventListener('click',guard(async()=>{
+    if(!waPending)return;
+    const r=await native('operatorConfirmSend',waPending);
+    waPending=null;$('wa-confirm').hidden=true;toast(r.message);await pollOperator();
+  }));
+  $('wa-cancel').addEventListener('click',()=>{waPending=null;$('wa-confirm').hidden=true;toast('Not sent. The draft stays typed in WhatsApp for you to edit or delete.');});
+  setInterval(()=>{if(!document.hidden&&currentTab==='tasks')pollOperator();},3000);
   $('task-form').addEventListener('submit',guard(async e=>{e.preventDefault();const goal=$('task-goal').value.trim();if(!keyConfigured){tab('settings');throw new Error('Add your Gemini API key first.');}await native('agentStart',{goal});toast('Task submitted. Watch the progress below.');setTimeout(pollAgent,400);}));
   $('task-cancel').addEventListener('click',guard(async()=>{await native('agentCancel');await pollAgent();}));
   for(const [id,accept] of [['task-approve',true],['task-deny',false]])$(id).addEventListener('click',guard(async()=>{const t=agentState;if(!t.pending)throw new Error('No action is waiting.');$(id).disabled=true;try{await native('agentApprove',{taskId:t.id,approvalId:t.pending.approvalId,accept});await refreshSavedState();await pollAgent();}finally{$(id).disabled=false;}}));
@@ -314,8 +377,8 @@
   $('language-setup').addEventListener('submit',guard(async e=>{e.preventDefault();await save({...state,settings:{...state.settings,preferred_response_language:$('first-language').value,input_language:'auto',language_setup_complete:true}});$('language-dialog').close();renderSettings();renderConversation();}));
   (async()=>{
     try{
-      const initial=await native('bootstrap');state=C.normalize(initial.state);keyConfigured=initial.keyConfigured;for(const evidence of initial.research||[])evidenceCache.set(evidence.id,evidence);voices=initial.voices||[];reminders=initial.reminders||[];
-      renderBrand();renderConversation();renderSettings();renderMemories();renderNotes();renderReminders();setMood('calm');
+      const initial=await native('bootstrap');state=C.normalize(initial.state);keyConfigured=initial.keyConfigured;for(const evidence of initial.research||[])evidenceCache.set(evidence.id,evidence);voices=initial.voices||[];reminders=initial.reminders||[];lexicon=initial.lexicon||{};
+      renderBrand();renderConversation();renderSettings();renderMemories();renderCorrections();renderNotes();renderReminders();setMood('calm');
       showLanguageSetup();pollLive();
     }catch(e){toast('Saved data could not be opened: '+e.message);$('activity').textContent='Storage is unavailable';$('send').disabled=true;$('mic').disabled=true;}
   })();
