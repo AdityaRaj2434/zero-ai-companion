@@ -1,6 +1,6 @@
 # Zero — AI Voice Assistant & Companion
 
-- **Zero is a mobile-only Android AI companion and personal assistant** being built by **Aditya Raj**.
+- **Zero is a mobile-only Android AI companion and personal assistant**
 - **Current status:**
   - **In production / active development**
   - **Private test phase** — not publicly released yet
