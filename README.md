@@ -5,6 +5,7 @@ Zero is a hands-free AI companion and personal assistant for Android. Speak natu
 > **Status:** Private test phase. Not publicly released.
 > **Latest test build:** Zero Test `0.7.9-test` (on-device verification in progress)
 > **Stable baseline:** Zero `0.4.x`, kept untouched.
+> **Live dashboard:** [Zero Dashboard](https://muse.ai/s/zero-0-6-0-test-dashboard-gs7qiw2xp8xzxi/OMF2VENzkPq00rK97E8q76wugrIR5EuLtNAFiLCk9mA) — current version, timeline, checklist, and retest script, updated with every build.
 
 ---
 
